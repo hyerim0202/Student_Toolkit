@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Toolkit</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="inner">
+        <p class="eyebrow">♡ 대학생을 위한 작은 도구 모음</p>
+        <h1 class="logo">Student Toolkit</h1>
+        <p class="header-desc">과제, 발표, 팀플 준비에 필요한 도구를 한 페이지에서 사용하세요.</p>
+
+        <nav class="tool-nav" aria-label="도구 바로가기">
+          <a href="#charCard">글자 수</a>
+          <a href="#ddayCard">D-day</a>
+          <a href="#orderCard">랜덤 순서</a>
+          <a href="#teamCard">팀 구성</a>
+          <a href="#presentCard">발표 시간</a>
+          <a href="#swCard">스톱워치</a>
+          <a href="#bmiCard">BMI</a>
+          <a href="#checkCard">체크리스트</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="inner main">
+      <div class="card-grid">
+
+        <!-- 1. 글자 수 계산기 -->
+        <section class="card" id="charCard">
+          <div class="card-head">
+            <span class="card-num">01</span>
+            <h2 class="card-title">글자 수 계산기</h2>
+            <p class="card-desc">자기소개서나 리포트의 글자 수를 세어 줘요.</p>
+          </div>
+
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">내용</span>
+              <textarea id="charText" rows="5" placeholder="내용을 입력하세요."></textarea>
+            </label>
+
+            <label class="field">
+              <span class="field-label">목표 글자 수</span>
+              <input type="number" id="charLimit" min="0" placeholder="예: 1000">
+            </label>
+
+            <label class="check">
+              <input type="checkbox" id="charExcludeSpace">
+              <span>공백 제외하고 세기</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="charResetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="result" id="charResult">
+            <span class="result-label">결과</span>
+            <p class="result-main"><span id="charCount">0</span><small>자</small></p>
+            <p class="result-sub" id="charLimitInfo">목표 글자 수를 넣으면 남은 글자 수를 알려 줘요.</p>
+          </div>
+        </section>
+
+        <!-- 2. D-day 계산기 -->
+        <section class="card" id="ddayCard">
+          <div class="card-head">
+            <span class="card-num">02</span>
+            <h2 class="card-title">D-day 계산기</h2>
+            <p class="card-desc">시험이나 과제 마감까지 남은 날을 계산해요.</p>
+          </div>
+
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">일정 이름</span>
+              <input type="text" id="ddayTitle" placeholder="예: 기말고사">
+            </label>
+
+            <label class="field">
+              <span class="field-label">날짜</span>
+              <input type="date" id="ddayDate">
+            </label>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="ddayCalcBtn">계산하기</button>
+              <button type="button" class="btn btn-ghost" id="ddayResetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="result" id="ddayResult">
+            <span class="result-label">결과</span>
+            <p class="result-main" id="ddayCount">D-?</p>
+            <p class="result-sub" id="ddayInfo">일정 이름과 날짜를 입력하세요.</p>
+          </div>
+        </section>
+
+        <!-- 3. 랜덤 순서 정하기 -->
+        <section class="card" id="orderCard">
+          <div class="card-head">
+            <span class="card-num">03</span>
+            <h2 class="card-title">랜덤 순서 정하기</h2>
+            <p class="card-desc">발표 순서나 청소 당번을 공평하게 정해요.</p>
+          </div>
+
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">이름 (한 줄에 한 명)</span>
+              <textarea id="orderNames" rows="5" placeholder="김민지&#10;이서준&#10;박지우&#10;최유나"></textarea>
+            </label>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="orderShuffleBtn">순서 정하기</button>
+              <button type="button" class="btn btn-ghost" id="orderResetBtn">지우기</button>
+            </div>
+          </div>
+
+          <div class="result" id="orderResult">
+            <span class="result-label">결과</span>
+            <ol class="result-list" id="orderList"></ol>
+            <p class="result-sub" id="orderInfo">버튼을 누르면 순서가 여기에 나와요.</p>
+          </div>
+        </section>
+
+        <!-- 4. 팀 구성하기 -->
+        <section class="card" id="teamCard">
+          <div class="card-head">
+            <span class="card-num">04</span>
+            <h2 class="card-title">팀 구성하기</h2>
+            <p class="card-desc">명단을 넣으면 랜덤으로 팀을 나눠요.</p>
+          </div>
+
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">학생 이름 (한 줄에 한 명)</span>
+              <textarea id="teamMembers" rows="5" placeholder="김민지&#10;이서준&#10;박지우&#10;최유나&#10;정하은"></textarea>
+            </label>
+
+            <fieldset class="fieldset">
+              <legend class="field-label">나누는 기준</legend>
+              <div class="segment">
+                <label>
+                  <input type="radio" name="teamMode" id="teamModeCount" value="count" checked>
+                  <span>팀 수 기준</span>
+                </label>
+                <label>
+                  <input type="radio" name="teamMode" id="teamModeSize" value="size">
+                  <span>팀당 인원 기준</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span class="field-label" id="teamNumberLabel">팀 수</span>
+              <input type="number" id="teamNumber" min="1" step="1" value="2">
+            </label>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="teamMakeBtn">팀 구성하기</button>
+              <button type="button" class="btn btn-ghost" id="teamResetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="result" id="teamResult">
+            <span class="result-label">결과</span>
+            <div class="team-list" id="teamList"></div>
+            <p class="result-sub" id="teamInfo">팀 구성하기를 누르면 결과가 여기에 나와요.</p>
+          </div>
+        </section>
+
+        <!-- 5. 발표 시간 계산기 -->
+        <section class="card" id="presentCard">
+          <div class="card-head">
+            <span class="card-num">05</span>
+            <h2 class="card-title">발표 시간 계산기</h2>
+            <p class="card-desc">원고 글자 수로 예상 발표 시간을 알려 줘요.</p>
+          </div>
+
+          <div class="card-body">
+            <label class="field">
+              <span class="field-label">발표 원고</span>
+              <textarea id="presentScript" rows="5" placeholder="발표 원고를 붙여 넣으세요."></textarea>
+            </label>
+
+            <label class="field">
+              <span class="field-label">발표 속도</span>
+              <select id="presentSpeed">
+                <option value="250">느리게 (1분에 250자)</option>
+                <option value="300" selected>보통 (1분에 300자)</option>
+                <option value="350">빠르게 (1분에 350자)</option>
+              </select>
+            </label>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="presentResetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="result" id="presentResult">
+            <span class="result-label">예상 발표 시간</span>
+            <p class="result-main" id="presentTime">0분 0초</p>
+            <p class="result-sub" id="presentChars">공백 제외 0자 · 1분에 300자 기준</p>
+            <p class="result-note">※ 예상치예요. 말하는 습관이나 쉬는 시간에 따라 실제 발표 시간과 다를 수 있어요.</p>
+          </div>
+        </section>
+
+        <!-- 6. 스톱워치 -->
+        <section class="card" id="swCard">
+          <div class="card-head">
+            <span class="card-num">06</span>
+            <h2 class="card-title">스톱워치</h2>
+            <p class="card-desc">발표 연습이나 공부 시간을 재요.</p>
+          </div>
+
+          <div class="card-body">
+            <div class="sw-display" id="swDisplay" role="timer">00:00</div>
+
+            <div class="btn-grid">
+              <button type="button" class="btn btn-primary" id="swStartBtn">시작</button>
+              <button type="button" class="btn btn-ghost" id="swStopBtn">정지</button>
+              <button type="button" class="btn btn-ghost" id="swLapBtn">랩</button>
+              <button type="button" class="btn btn-ghost" id="swResetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="result" id="swResult">
+            <span class="result-label">랩 기록</span>
+            <ol class="result-list lap-list" id="swLapList"></ol>
+            <p class="result-sub" id="swLapInfo">측정 중에 랩 버튼을 누르면 구간 기록이 쌓여요.</p>
+          </div>
+        </section>
+
+        <!-- 7. BMI 계산기 -->
+        <section class="card" id="bmiCard">
+          <div class="card-head">
+            <span class="card-num">07</span>
+            <h2 class="card-title">BMI 계산기</h2>
+            <p class="card-desc">키와 체중으로 체질량지수를 확인해요.</p>
+          </div>
+
+          <div class="card-body">
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">키(cm)</span>
+                <input type="number" id="bmiHeight" min="0" step="0.1" placeholder="예: 165">
+              </label>
+
+              <label class="field">
+                <span class="field-label">체중(kg)</span>
+                <input type="number" id="bmiWeight" min="0" step="0.1" placeholder="예: 55">
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="bmiCalcBtn">계산하기</button>
+              <button type="button" class="btn btn-ghost" id="bmiResetBtn">초기화</button>
+            </div>
+          </div>
+
+          <div class="result" id="bmiResult">
+            <span class="result-label">결과</span>
+            <p class="result-main" id="bmiValue">-</p>
+            <p class="result-sub" id="bmiStatus">키와 체중을 입력하고 계산하기를 누르세요.</p>
+
+            <div class="bmi-scale" id="bmiScale" aria-hidden="true">
+              <span class="lv0">저체중</span>
+              <span class="lv1">정상</span>
+              <span class="lv2">전단계</span>
+              <span class="lv3">1단계</span>
+              <span class="lv4">2단계</span>
+              <span class="lv5">3단계</span>
+            </div>
+            <p class="result-note">18.5 미만 저체중 · 18.5~22.9 정상 · 23~24.9 비만 전단계 · 25~29.9 1단계 비만 · 30~34.9 2단계 비만 · 35 이상 3단계 비만</p>
+            <p class="result-note">※ BMI는 참고용 지표예요. 근육량이나 체형을 반영하지 못해서 건강 진단을 대신할 수 없어요.</p>
+          </div>
+        </section>
+
+        <!-- 8. 준비물 체크리스트 -->
+        <section class="card" id="checkCard">
+          <div class="card-head">
+            <span class="card-num">08</span>
+            <h2 class="card-title">준비물 체크리스트</h2>
+            <p class="card-desc">수업이나 시험 전에 챙길 물건을 확인해요.</p>
+          </div>
+
+          <div class="card-body">
+            <div class="add-row">
+              <input type="text" id="checkInput" placeholder="준비물 입력 (예: 우산)" aria-label="추가할 준비물">
+              <button type="button" class="btn btn-primary" id="checkAddBtn">추가</button>
+            </div>
+
+            <!-- 항목은 script.js에서 만들어 넣어요 -->
+            <ul class="check-list" id="checkList"></ul>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="checkDeleteBtn">완료 항목 삭제</button>
+              <button type="button" class="btn btn-ghost" id="checkClearBtn">모두 해제</button>
+            </div>
+          </div>
+
+          <div class="result" id="checkResult">
+            <span class="result-label">진행률</span>
+            <p class="result-main"><span id="checkDone">0</span> / <span id="checkTotal">0</span><small> 완료</small></p>
+            <progress id="checkProgress" value="0" max="1"></progress>
+            <p class="result-sub" id="checkInfo"></p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="inner">Made with ♡ for students · © 2026 Student Toolkit</div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
